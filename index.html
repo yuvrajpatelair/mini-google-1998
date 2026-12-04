@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Google 1998</title>
+  <style>
+    /* Clean 1998 Google Style */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Colourful "Mini Google 1998" Logo */
+    .logo {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .c-blue   { color: #4285F4; }
+    .c-red    { color: #EA4335; }
+    .c-yellow { color: #FBBC05; }
+    .c-green  { color: #34A853; }
+    .year-tag {
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: #777;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 2px 6px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    /* Search Input and Button */
+    .search-box {
+      margin-bottom: 25px;
+    }
+    #query {
+      width: 320px;
+      padding: 8px 10px;
+      font-size: 15px;
+      border: 1px solid #999;
+    }
+    #searchBtn {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      background: #ece9d8;
+      border: 1px solid #777;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    #searchBtn:hover {
+      background: #dfdcce;
+    }
+
+    /* Side-by-Side Columns */
+    .columns-wrapper {
+      display: flex;
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .col {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 15px;
+      background: #fafafa;
+    }
+    .col h2 {
+      margin-top: 0;
+      font-size: 18px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 6px;
+    }
+
+    /* Result Cards */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .card-url {
+      color: #006621;
+      font-weight: bold;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    .card-score {
+      font-size: 12px;
+      display: inline-block;
+      margin: 4px 0;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+    .old-score {
+      background: #e8f0fe;
+      color: #1a73e8;
+    }
+    .pagerank-score {
+      background: #e6f4ea;
+      color: #137333;
+    }
+    .card-text {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.4;
+    }
+    .empty-msg {
+      color: #888;
+      font-style: italic;
+      font-size: 14px;
+      text-align: center;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Colourful "Mini Google 1998" Logo -->
+  <div class="logo">
+    <span class="c-blue">M</span><span class="c-red">i</span><span class="c-yellow">n</span><span class="c-green">i</span>
+    <span class="c-blue">G</span><span class="c-red">o</span><span class="c-yellow">o</span><span class="c-blue">g</span><span class="c-green">l</span><span class="c-red">e</span><span class="c-green">!</span>
+    <span class="year-tag">1998</span>
+  </div>
+
+  <!-- Search Area -->
+  <div class="search-box">
+    <input type="text" id="query" placeholder="Type a word (e.g. pizza, food, pune)..." />
+    <button id="searchBtn">Google Search</button>
+  </div>
+
+  <!-- Side-by-Side Results -->
+  <div class="columns-wrapper">
+    <!-- Left Column: Old Way -->
+    <div class="col">
+      <h2>Left: “Old way”</h2>
+      <p style="font-size: 12px; color: #666; margin-top: -4px;">Sorted by how many times the word appears</p>
+      <div id="oldWayResults"></div>
+    </div>
+
+    <!-- Right Column: PageRank Way -->
+    <div class="col">
+      <h2>Right: “PageRank way”</h2>
+      <p style="font-size: 12px; color: #666; margin-top: -4px;">Sorted by PageRank percentage</p>
+      <div id="pageRankResults"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA: 6 Web pages with page number, URL, text, links
+    // =========================================================
+    const pages = [
+      {
+        page: 1,
+        url: "http://pune-food-guide.com",
+        text: "Where to eat in Pune - vada pav and biryani and pizza",
+        links: [2]
+      },
+      {
+        page: 2,
+        url: "http://best-pizza-pune.com",
+        text: "Fresh wood-fired pizza made daily - try our cheese pizza",
+        links: [1, 3]
+      },
+      {
+        page: 3,
+        url: "http://college-canteen-blog.com",
+        text: "Student reviews of canteen food and chai and Friday pizza",
+        links: [2, 4]
+      },
+      {
+        page: 4,
+        url: "http://pizza-recipes-home.com",
+        text: "Make pizza at home - pizza dough and pizza sauce",
+        links: [2, 5]
+      },
+      {
+        page: 5,
+        url: "http://cheap-eats-pune.com",
+        text: "Good food under 100 rupees - misal and dosa and pizza slices",
+        links: [2]
+      },
+      {
+        page: 6,
+        url: "http://pizza-pizza-pizza.com",
+        text: "pizza pizza pizza pizza pizza pizza pizza pizza pizza pizza",
+        links: [1]
+      }
+    ];
+
+    // =========================================================
+    // 2. WORK OUT PAGERANK (RANDOM SURFER)
+    // - Start on a random page
+    // - Make 100,000 moves
+    // - 15% chance: surfer gets bored and jumps to a random page
+    // - Otherwise: follows one of the page's links picked at random
+    // - PageRank = visits / total moves (as percentage)
+    // =========================================================
+    function computePageRank() {
+      const totalMoves = 100000;
+      const totalPages = pages.length;
+      const visits = new Array(totalPages).fill(0);
+
+      // Start on a random page
+      let currentIndex = Math.floor(Math.random() * totalPages);
+
+      // Make 100,000 moves
+      for (let move = 0; move < totalMoves; move++) {
+        // 15% chance to jump to any random page
+        if (Math.random() < 0.15) {
+          currentIndex = Math.floor(Math.random() * totalPages);
+        } else {
+          // Otherwise follow a random link from the current page
+          const currentLinks = pages[currentIndex].links;
+          if (currentLinks && currentLinks.length > 0) {
+            const randomLink = currentLinks[Math.floor(Math.random() * currentLinks.length)];
+            // Find index of the linked page
+            const targetIndex = pages.findIndex(p => p.page === randomLink);
+            currentIndex = targetIndex !== -1 ? targetIndex : Math.floor(Math.random() * totalPages);
+          } else {
+            // If page has no links, jump to random page
+            currentIndex = Math.floor(Math.random() * totalPages);
+          }
+        }
+
+        // Count the visit
+        visits[currentIndex]++;
+      }
+
+      // Convert visits to percentage
+      for (let i = 0; i < totalPages; i++) {
+        pages[i].pageRank = (visits[i] / totalMoves) * 100;
+      }
+    }
+
+    // =========================================================
+    // 3. COUNT WORD OCCURRENCES (IGNORE CAPITAL LETTERS)
+    // =========================================================
+    function countOccurrences(text, searchWord) {
+      if (!text || !searchWord) return 0;
+      // Convert both to lowercase to ignore capitals
+      const lowerText = text.toLowerCase();
+      const lowerWord = searchWord.toLowerCase().trim();
+
+      // Count using regular expression with word boundaries
+      const escaped = lowerWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp("\\b" + escaped + "\\b", "g");
+      const matches = lowerText.match(regex);
+      return matches ? matches.length : 0;
+    }
+
+    // =========================================================
+    // 4. SEARCH FUNCTION: DISPLAYS RESULTS IN TWO COLUMNS
+    // =========================================================
+    function search() {
+      const query = document.getElementById("query").value.trim();
+      const oldWayDiv = document.getElementById("oldWayResults");
+      const pageRankDiv = document.getElementById("pageRankResults");
+
+      if (!query) {
+        oldWayDiv.innerHTML = '<div class="empty-msg">Please enter a word to search.</div>';
+        pageRankDiv.innerHTML = '<div class="empty-msg">Please enter a word to search.</div>';
+        return;
+      }
+
+      // Filter pages that contain the search word
+      const matches = pages
+        .map(page => ({
+          ...page,
+          count: countOccurrences(page.text, query)
+        }))
+        .filter(page => page.count > 0);
+
+      // If no page contains the word
+      if (matches.length === 0) {
+        const noResult = `<div class="empty-msg">No pages contain the word "${query}".</div>`;
+        oldWayDiv.innerHTML = noResult;
+        pageRankDiv.innerHTML = noResult;
+        return;
+      }
+
+      // Left Column: Sorted by word occurrences (highest count first)
+      const oldSorted = [...matches].sort((a, b) => b.count - a.count);
+      oldWayDiv.innerHTML = oldSorted.map(p => `
+        <div class="card">
+          <div class="card-url">${p.url}</div>
+          <span class="card-score old-score">Score: ${p.count} occurrence${p.count > 1 ? 's' : ''}</span>
+          <div class="card-text">${p.text}</div>
+        </div>
+      `).join("");
+
+      // Right Column: Sorted by PageRank percentage (highest PageRank first)
+      const pageRankSorted = [...matches].sort((a, b) => b.pageRank - a.pageRank);
+      pageRankDiv.innerHTML = pageRankSorted.map(p => `
+        <div class="card">
+          <div class="card-url">${p.url}</div>
+          <span class="card-score pagerank-score">Score: ${p.pageRank.toFixed(2)}% PageRank</span>
+          <div class="card-text">${p.text}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================
+    // 5. RUN ON LOAD: Calculate PageRank and search "pizza"
+    // =========================================================
+    computePageRank();
+
+    // Default search word so you can see results immediately
+    document.getElementById("query").value = "pizza";
+    search();
+
+    // Search button and Enter key listeners
+    document.getElementById("searchBtn").addEventListener("click", search);
+    document.getElementById("query").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") search();
+    });
+  </script>
+</body>
+</html>

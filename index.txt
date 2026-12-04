@@ -1,0 +1,7 @@
+page,url,text,links_to
+1,http://pune-food-guide.com,Where to eat in Pune - vada pav and biryani and pizza,2
+2,http://best-pizza-pune.com,Fresh wood-fired pizza made daily - try our cheese pizza,1;3
+3,http://college-canteen-blog.com,Student reviews of canteen food and chai and Friday pizza,2;4
+4,http://pizza-recipes-home.com,Make pizza at home - pizza dough and pizza sauce,2;5
+5,http://cheap-eats-pune.com,Good food under 100 rupees - misal and dosa and pizza slices,2
+6,http://pizza-pizza-pizza.com,pizza pizza pizza pizza pizza pizza pizza pizza pizza pizza,1
